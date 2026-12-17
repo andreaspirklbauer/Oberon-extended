@@ -107,3 +107,4 @@
 2026-11-12 ORB, ORP - Write reference numbers to the symbol file for all types, except for types of declared procedures (ORB.OutType, ORP.ProcDecl)
 2026-11-21 ORB - Improve handling of explicit imports after previous re-imports of types of the same module (ORB.InType, ORB.Import)
 2026-11-22 ORP - Consolidate checks for non-exported types into a single procedure (ORP.CheckExported)
+2026-12-17 ORB - Propagate the decision not to allocate reference numbers for types across the module hierarchy (ORB.OutType, ORB.InType)

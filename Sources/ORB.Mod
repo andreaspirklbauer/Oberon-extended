@@ -36,6 +36,7 @@ MODULE ORB;   (*NW 25.6.2014  / AP 4.3.2020 / 5.3.2019  in Oberon-07 / AP 1.11.2
 
     TypeDesc* = RECORD
       form*, mno*, ref*, orgref: INTEGER;  (*ref and orgref are only used for import/export*)
+      noref*: BOOLEAN;  (*"no reference number is to be allocated"*)
       nofpar*: INTEGER;  (*for procedures, extension level for records*)
       len*: LONGINT;  (*for arrays, len < 0 => open array; for records: adr of descriptor*)
       dsc*, typobj*, typmod: Object;
@@ -207,8 +208,9 @@ MODULE ORB;   (*NW 25.6.2014  / AP 4.3.2020 / 5.3.2019  in Oberon-07 / AP 1.11.2
       name, modname: ORS.Ident;
   BEGIN Read(R, ref);
     IF ref < 0 THEN T := typtab[-ref]  (*already read*)
-    ELSE NEW(t); T := t; t.mno := thismod.lev; t.typmod := thismod; t.orgref := ref;
-      IF ref > 0 THEN
+    ELSE NEW(t); T := t; t.mno := thismod.lev;
+      IF ref = 0 THEN t.noref := TRUE
+      ELSE t.typmod := thismod; t.orgref := ref;
         Files.ReadString(R, modname);
         IF modname[0] # 0X THEN (*re-import*)
           Files.ReadInt(R, key); Files.ReadString(R, name); Read(R, orgref);
@@ -333,14 +335,13 @@ MODULE ORB;   (*NW 25.6.2014  / AP 4.3.2020 / 5.3.2019  in Oberon-07 / AP 1.11.2
   BEGIN
     IF t.ref > 0 THEN (*type was already output*) Write(R, -t.ref)
     ELSE obj := t.typobj;
-      IF t.ref = 0 THEN
-        Write(R, Ref); t.ref := Ref; INC(Ref);
+      IF t.noref THEN Write(R, 0)
+      ELSE Write(R, Ref); t.ref := Ref; INC(Ref);
         IF (t.mno > 0) & (obj # NIL) THEN (*re-export*)
           Files.WriteString(R, t.typmod(Module).orgname); Files.WriteInt(R, t.typmod.val);
           Files.WriteString(R, obj.name); Write(R, t.orgref)
         ELSE Write(R, 0)
         END
-      ELSE Write(R, 0)
       END ;
       Write(R, t.form);
       IF t.form = Pointer THEN OutType(R, t.base)
