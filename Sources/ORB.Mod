@@ -208,10 +208,9 @@ MODULE ORB;   (*NW 25.6.2014  / AP 4.3.2020 / 5.3.2019  in Oberon-07 / AP 1.11.2
       name, modname: ORS.Ident;
   BEGIN Read(R, ref);
     IF ref < 0 THEN T := typtab[-ref]  (*already read*)
-    ELSE NEW(t); T := t; t.mno := thismod.lev;
+    ELSE NEW(t); T := t; t.mno := thismod.lev; t.typmod := thismod; t.orgref := ref;
       IF ref = 0 THEN t.noref := TRUE
-      ELSE t.typmod := thismod; t.orgref := ref;
-        Files.ReadString(R, modname);
+      ELSE Files.ReadString(R, modname);
         IF modname[0] # 0X THEN (*re-import*)
           Files.ReadInt(R, key); Files.ReadString(R, name); Read(R, orgref);
           mod := ThisModule(modname, modname, FALSE, key);

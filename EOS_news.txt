@@ -108,3 +108,4 @@
 2026-11-21 ORB - Improve handling of explicit imports after previous re-imports of types of the same module (ORB.InType, ORB.Import)
 2026-11-22 ORP - Consolidate checks for non-exported types into a single procedure (ORP.CheckExported)
 2026-12-17 ORB - Propagate the decision not to allocate reference numbers for types across the module hierarchy (ORB.OutType, ORB.InType)
+2026-12-19 ORB - Initialize the fields t.typmod and t.orgref for all imported types, not just for types with a reference number (ORB.InType)
