@@ -36,7 +36,7 @@ MODULE ORB;   (*NW 25.6.2014  / AP 4.3.2020 / 5.3.2019  in Oberon-07 / AP 1.11.2
 
     TypeDesc* = RECORD
       form*, mno*, ref*, orgref: INTEGER;  (*ref and orgref are only used for import/export*)
-      noref*: BOOLEAN;  (*"no reference number is to be allocated"*)
+      noref*: BOOLEAN;  (*"no reference number is to be assigned on export"*)
       nofpar*: INTEGER;  (*for procedures, extension level for records*)
       len*: LONGINT;  (*for arrays, len < 0 => open array; for records: adr of descriptor*)
       dsc*, typobj*, typmod: Object;
