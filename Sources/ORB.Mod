@@ -36,7 +36,7 @@ MODULE ORB;   (*NW 25.6.2014  / AP 4.3.2020 / 5.3.2019  in Oberon-07 / AP 1.11.2
 
     TypeDesc* = RECORD
       form*, mno*, ref*, orgref: INTEGER;  (*ref and orgref are only used for import/export*)
-      noref*: BOOLEAN;  (*"no reference number is to be assigned on export"*)
+      noref*, reimported: BOOLEAN;  (*"no reference number is to be assigned on export", already re-imported*)
       nofpar*: INTEGER;  (*for procedures, extension level for records*)
       len*: LONGINT;  (*for arrays, len < 0 => open array; for records: adr of descriptor*)
       dsc*, typobj*, typmod: Object;
@@ -276,14 +276,13 @@ MODULE ORB;   (*NW 25.6.2014  / AP 4.3.2020 / 5.3.2019  in Oberon-07 / AP 1.11.2
         thismod := ThisModule(modid, modid1, TRUE, key);
         FOR class := Record+1 TO maxTypTab-1 DO typtab[class] := NIL END ;
         obj := thismod.dsc;  (*initialize typtab with already re-imported types*)
-        WHILE obj # NIL DO obj.type.mno := -obj.type.mno; typtab[obj.type.orgref] := obj.type; obj := obj.next END ;
+        WHILE obj # NIL DO typtab[obj.type.orgref] := obj.type; obj.type.reimported := TRUE; obj := obj.next END ;
         Read(R, class); (*version key*)
         IF class # versionkey THEN ORS.Mark("wrong version") END ;
         Read(R, class);
         WHILE class # 0 DO
           Files.ReadString(R, name); InType(R, thismod, t);
-          IF t.mno < 0 THEN t.mno := -t.mno  (*already re-imported*)
-          ELSE (*insert new object in object list of thismod*)
+          IF ~t.reimported THEN (*insert new object in object list of thismod*)
             NEW(obj); obj.class := class; obj.name := name; obj.type := t; obj.lev := -thismod.lev;
             IF class = Const THEN
               IF obj.type.form = Real THEN Files.ReadInt(R, obj.val) ELSE Files.ReadNum(R, obj.val) END
