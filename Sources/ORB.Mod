@@ -218,7 +218,7 @@ MODULE ORB;   (*NW 25.6.2014  / AP 4.3.2020 / 5.3.2019  in Oberon-07 / AP 1.11.2
           WHILE (obj # NIL) & (obj.name # name) DO obj := obj.next END ;
           IF obj # NIL THEN T := obj.type  (*type object found in object list of mod*)
           ELSE (*insert new type object in object list of mod*)
-            NEW(obj); obj.class := Typ; obj.name := name; obj.type := t; obj.lev := -thismod.lev;
+            NEW(obj); obj.class := Typ; obj.name := name; obj.type := t; obj.lev := -mod.lev;
             t.mno := mod.lev; t.typobj := obj; t.typmod := mod; t.orgref := orgref;
             obj.next := mod.dsc; mod.dsc := obj
           END
