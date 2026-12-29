@@ -51,6 +51,23 @@ MODULE M8;                                  (*no error message*)
 BEGIN a := b
 END M8.
 
+MODULE M9;
+  TYPE T* = RECORD END ;                    (*original type M9.T*)
+    A* = T;                                 (*type alias M9.A*)
+END M9.
+
+MODULE M10;
+  IMPORT M9;
+  VAR t*: M9.T;                             (*M10 re-exports the original type M9.T, but not the type alias M9.A*)
+END M10.
+
+MODULE M11;
+  IMPORT M10,                               (*re-imports (only) the original type M9.T*)
+    M9;                                     (*directly imports the alias type M9.A*)
+  VAR a*: M9.A;                             (*alias type M9.A is used here*)
+END M11.
+
+
 --------------------------- Test suite A ------------------------------------
 
 ORP.Compile @/s ~
