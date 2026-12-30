@@ -58,15 +58,23 @@ END M9.
 
 MODULE M10;
   IMPORT M9;
-  VAR t*: M9.T;                             (*M10 re-exports the original type M9.T, but not the type alias M9.A*)
+  TYPE T* = M9.T;
+  VAR t1*: M9.T;                           (*M10 re-exports the original type M9.T, but not the type alias M9.A*)
 END M10.
 
 MODULE M11;
-  IMPORT M10,                               (*re-imports (only) the original type M9.T*)
-    M9;                                     (*directly imports the alias type M9.A*)
-  VAR a*: M9.A;                             (*alias type M9.A is used here*)
+  IMPORT M9;
+  TYPE T* = M9.T;
+  VAR t2*: M9.T;                           (*M10 re-exports the original type M9.T, but not the type alias M9.A*)
 END M11.
 
+MODULE M12;
+  IMPORT M10,                               (*re-imports (only) the original type M9.T*)
+    M9,                                     (*directly imports the alias type M9.A*)
+    M11;                                    (*re-imports (only) the original type M9.T*)
+  VAR t*: M11.T;                            (*alias type M11.T must be imported evemn though a type with the same name*)
+    a*: M9.A;                               (*was previously re-imported via another modulea M10, see ORB.Import*)
+END M12.
 
 --------------------------- Test suite A ------------------------------------
 

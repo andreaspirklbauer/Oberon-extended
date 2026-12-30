@@ -14,7 +14,7 @@ Features
 * Improved import/export, e.g. import any number of modules and in any order
 * Simple batch execution facility
 
-**Last release:** 29.12.2026 / Extended-Oberon-1.48
+**Last release:** 30.12.2026 / Extended-Oberon-1.49
 
 The file [**S3RISCinstall.tar.gz**](Documentation/S3RISCinstall.tar.gz) always reflects the *latest* version of Extended Oberon.
 
