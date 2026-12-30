@@ -110,4 +110,4 @@
 2026-12-17 ORB - Propagate the decision not to allocate reference numbers for types across the module hierarchy (ORB.OutType, ORB.InType)
 2026-12-19 ORB - Initialize the fields t.typmod and t.orgref for all imported types, not just for types with a reference number (ORB.InType)
 2026-12-26 ORB - Mark types as previously re-imported via other modules during direct import of the declaring module (ORB.Import, t.reimported)
-2026-12-30 ORB - Allow directly importing an alias of a type of thismod that was previously re-imported via another module (ORB.Import)
+2026-12-30 ORB - Allow directly importing a type alias of a type that has previously been re-imported via other modules (ORB.Import)

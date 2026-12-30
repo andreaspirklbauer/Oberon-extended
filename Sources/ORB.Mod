@@ -282,8 +282,7 @@ MODULE ORB;   (*NW 25.6.2014  / AP 4.3.2020 / 5.3.2019  in Oberon-07 / AP 1.1.27
         Read(R, class);
         WHILE class # 0 DO
           Files.ReadString(R, name); InType(R, thismod, t);
-          IF ~t.reimported OR (t.typmod # thismod) OR (t.typobj.name # name) THEN
-            (*new import or alias of a type of thismod that was previously re-imported via another module*)
+          IF ~t.reimported OR (t.typmod # thismod) OR (t.typobj.name # name) THEN (*new import or type alias*)
             NEW(obj); obj.class := class; obj.name := name; obj.type := t; obj.lev := -thismod.lev;
             IF class = Const THEN
               IF obj.type.form = Real THEN Files.ReadInt(R, obj.val) ELSE Files.ReadNum(R, obj.val) END
