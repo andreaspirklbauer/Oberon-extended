@@ -111,3 +111,4 @@
 2026-12-19 ORB - Initialize the fields t.typmod and t.orgref for all imported types, not just for types with a reference number (ORB.InType)
 2026-12-26 ORB - Mark types as previously re-imported via other modules during direct import of the declaring module (ORB.Import, t.reimported)
 2026-12-30 ORB - Allow directly importing a type alias of a type that has previously been re-imported via other modules (ORB.Import)
+2026-12-31 ORB - Make type re-import marking temporary and replace the field t.reimported with sign inversion of t.mno (ORB.Import)
