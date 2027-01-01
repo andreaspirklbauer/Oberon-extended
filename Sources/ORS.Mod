@@ -1,4 +1,4 @@
-MODULE ORS; (* NW 19.9.93 / 20.3.2017  Scanner in Oberon-07 / AP 4.4.24 Extended Oberon*)
+MODULE ORS; (* NW 19.9.93 / 20.3.2017  Scanner in Oberon-07 / AP 1.1.27 Extended Oberon*)
   IMPORT SYSTEM, Texts, Oberon;
 
 (* Oberon Scanner does lexical analysis. Input is Oberon-Text, output is
@@ -18,7 +18,7 @@ MODULE ORS; (* NW 19.9.93 / 20.3.2017  Scanner in Oberon-07 / AP 4.4.24 Extended
     null = 0; times* = 1; rdiv* = 2; div* = 3; mod* = 4;
     and* = 5; plus* = 6; minus* = 7; or* = 8; eql* = 9;
     neq* = 10; lss* = 11; leq* = 12; gtr* = 13; geq* = 14;
-    in* = 15; is* = 16; arrow* = 17; period* = 18;
+    in* = 15; is* = 16; arrow* = 17; period* = 18; lowbar* = 19;
     char* = 20; int* = 21; real* = 22; false* = 23; true* = 24;
     nil* = 25; string* = 26; not* = 27; lparen* = 28; lbrak* = 29;
     lbrace* = 30; ident* = 31;
@@ -244,7 +244,8 @@ MODULE ORS; (* NW 19.9.93 / 20.3.2017  Scanner in Oberon-07 / AP 4.4.24 Extended
         IF ch = "[" THEN sym := lbrak
         ELSIF ch = "]" THEN  sym := rbrak
         ELSIF ch = "^" THEN sym := arrow
-        ELSE (* _ ` *) sym := null
+        ELSIF ch = "_" THEN sym := lowbar
+        ELSE (* ` *) sym := null
         END ;
         Texts.Read(R, ch)
       ELSIF ch < "{" THEN Identifier(sym) ELSE
