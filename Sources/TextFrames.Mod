@@ -1,4 +1,4 @@
-MODULE TextFrames; (*JG 8.10.90 / NW 16.11.2015 / AP 20.2.26 Extended Oberon*)
+MODULE TextFrames; (*JG 8.10.90 / NW 16.11.2015 / AP 1.1.27 Extended Oberon*)
   IMPORT Input, Display, Viewers, Fonts, Texts, Oberon;
 
   CONST replace* = Texts.replace; insert* = Texts.insert; delete* = Texts.delete; unmark* = Texts.unmark;  (*message ids*)
@@ -338,7 +338,7 @@ MODULE TextFrames; (*JG 8.10.90 / NW 16.11.2015 / AP 20.2.26 Extended Oberon*)
       org, org0, q: LONGINT; dy, i, k: INTEGER;
       lin: ARRAY K OF LineDesc;  (*cache to prevent re-reading of lines*)
   BEGIN (*dY # 0*)
-    IF F.trailer.next # F.trailer THEN
+    IF (F.trailer.next # F.trailer) & (F.trailer.next.next # F.trailer) THEN
       IF dY < 0 THEN dY := -dY;
         IF dY <= F.voff THEN ScrollDown(F, F.org, F.voff - dY, dY, lin, 0, 0)
         ELSIF F.org = 0 THEN ScrollDown(F, 0, 0, F.voff, lin, 0, 0)
